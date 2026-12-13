@@ -84,7 +84,7 @@ definitions.
 
 ## Part of a toolkit
 
-Three tools that each work alone, and together let you test multi-robot SLAM with one robot's
+Four tools that each work alone, and together let you test multi-robot SLAM with one robot's
 recording:
 
 1. **bag2fleet** splits the recording into several robots and writes down where they really
@@ -92,6 +92,8 @@ recording:
 2. [fleet-radio](https://github.com/imdsafi09/fleet-radio) only lets messages through when the robots are in range, with walls, limited
    bandwidth and lost packets.
 3. [fleet-score](https://github.com/imdsafi09/fleet-score) tells you how well your SLAM did: is each robot right, and do their maps agree?
+4. [bag2fault](https://github.com/imdsafi09/bag2fault) damages a recording on purpose, to find out which sensor faults break
+   your SLAM.
 
 ## Know the limits
 
