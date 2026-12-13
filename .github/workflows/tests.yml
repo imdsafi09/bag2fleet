@@ -6,6 +6,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.10", "3.12"]
     steps:
@@ -15,3 +16,32 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
       - run: pytest -q
+
+  ros2:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [humble, jazzy]
+        storage: [mcap, sqlite3]
+    container: ros:${{ matrix.distro }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          apt-get update
+          apt-get install -y python3-venv ros-${{ matrix.distro }}-rosbag2-storage-mcap \
+            ros-${{ matrix.distro }}-sensor-msgs ros-${{ matrix.distro }}-tf2-ros-py
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q .
+      - name: Make a fleet bag
+        run: |
+          /tmp/venv/bin/python -m bag2fleet.demo demo/office
+          /tmp/venv/bin/bag2fleet demo/office -n 3 --storage ${{ matrix.storage }}
+      - name: Play it
+        run: |
+          source /opt/ros/${{ matrix.distro }}/setup.bash
+          python3 tests/ros/check_play.py demo/office_fleet/fleet
