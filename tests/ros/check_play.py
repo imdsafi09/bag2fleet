@@ -11,7 +11,8 @@ import time
 from collections import defaultdict
 
 import rclpy
-from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from rclpy.qos import (DurabilityPolicy, QoSProfile, ReliabilityPolicy,
+                       qos_profile_sensor_data)
 from rclpy.time import Time
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import LaserScan, PointCloud2
@@ -31,7 +32,8 @@ def main(bag):
         for topic, kind in (("scan", LaserScan), ("points", PointCloud2)):
             name = f"/{robot}/{topic}"
             node.create_subscription(kind, name, seen[name].append, 100)
-    node.create_subscription(Clock, "/clock", clock.append, 10)
+    # The player offers its clock as best effort; asking for more would give nothing.
+    node.create_subscription(Clock, "/clock", clock.append, qos_profile_sensor_data)
 
     def spin(seconds):
         end = time.monotonic() + seconds
