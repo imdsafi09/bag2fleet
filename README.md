@@ -102,8 +102,9 @@ The tests use finished bags. The main one places every robot's laser points usin
 output files and checks that they land on the real walls of the simulated building. It has also
 been tried on part of a real car drive with a 3D lidar.
 
-It has not yet been tested by playing the result in ROS 2. If you try it, please open an issue
-and say how it went.
+On every change, a finished bag is also played in real ROS 2 Humble and Jazzy, stored as both
+`mcap` and `sqlite3`. The check listens as a robot's software would: every robot's scans, clouds,
+frames and clock must be right, even for a listener that starts late.
 
 ```bash
 pip install -e ".[dev]"
