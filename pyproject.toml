@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bag2fleet"
+version = "0.1.0"
+description = "Turn one robot's ROS 2 bag into a multi-robot SLAM test"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Imad" }]
+keywords = ["ros2", "rosbag2", "slam", "multi-robot", "collaborative-slam"]
+dependencies = ["numpy>=1.24", "rosbags>=0.11.5"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "matplotlib>=3.7"]
+
+[project.scripts]
+bag2fleet = "bag2fleet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
