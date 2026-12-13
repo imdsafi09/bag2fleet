@@ -8,6 +8,7 @@ import numpy as np
 from rosbags.highlevel import AnyReader
 from rosbags.highlevel.anyreader import AnyReaderError
 from rosbags.interfaces import QosDurability
+from rosbags.rosbag2 import ReaderError
 from rosbags.typesys import Stores, get_typestore
 
 from . import Bag2FleetError
@@ -47,9 +48,13 @@ def open_bag(path, distro="humble"):
         store = get_typestore(Stores(f"ros2_{distro}"))
     except ValueError:
         raise Bag2FleetError(f"Unknown ROS 2 distribution: {distro}.") from None
+    if path.is_dir() and not (path / "metadata.yaml").exists():
+        raise Bag2FleetError(
+            f"{path} is not a complete ROS 2 bag, as it has no metadata.yaml. If the "
+            f"recording was cut off, try:\n  ros2 bag reindex {path}")
     try:
         return AnyReader([path], default_typestore=store)
-    except AnyReaderError as error:
+    except (AnyReaderError, ReaderError, OSError) as error:
         raise Bag2FleetError(f"Cannot read {path}: {error}") from None
 
 

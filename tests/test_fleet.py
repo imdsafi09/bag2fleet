@@ -262,3 +262,6 @@ def test_missing_and_ros1_bags(tmp_path, capsys):
     (tmp_path / "old.bag").write_bytes(b"#ROSBAG V2.0\n")
     assert main([str(tmp_path / "old.bag")]) == 1
     assert "rosbags-convert" in capsys.readouterr().err
+    (tmp_path / "cut_off").mkdir()  # a recording that was never finished
+    assert main([str(tmp_path / "cut_off")]) == 1
+    assert "ros2 bag reindex" in capsys.readouterr().err
